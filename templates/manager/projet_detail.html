@@ -1,0 +1,66 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Projet: {{ projet.nom }}</title>
+  <style>
+    body { font-family: system-ui, Arial; margin: 24px; }
+    .card { border: 1px solid #ddd; border-radius: 10px; padding: 16px; margin-bottom: 12px; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    label { display:block; margin-top:8px; }
+    select, textarea { width: 100%; padding: 8px; }
+    button { margin-top: 12px; padding: 10px 16px; border: 0; border-radius: 8px; background:#0d6efd; color:white; cursor:pointer; }
+    a { text-decoration: none; color: #0a58ca; }
+    .messages { margin-bottom: 12px; }
+    .msg { padding: 10px; border-radius: 8px; }
+    .success { background:#e7f7ee; color:#0a7f45; border:1px solid #a9e3c6; }
+    .error { background:#fde7e7; color:#a40000; border:1px solid #f2bcbc; }
+  </style>
+</head>
+<body>
+  <p>
+    <a href="{% url 'projets_list' %}">← Mes projets</a> |
+    <a href="{% url 'manager_dashboard' %}">Dashboard</a>
+  </p>
+
+  <h1>Projet : {{ projet.nom }}</h1>
+
+  <div class="messages">
+    {% if messages %}
+      {% for m in messages %}
+        <div class="msg {% if m.tags %}{{ m.tags }}{% endif %}">{{ m }}</div>
+      {% endfor %}
+    {% endif %}
+  </div>
+
+  {% if pairs %}
+    {% for m, f in pairs %}
+      <div class="card">
+        <strong>{{ m.nom }}</strong> — {{ m.profession|default:"—" }}
+        
+        <div style="margin-top:6px;">
+            <a href="{% url 'manager_employee_board' projet.id m.id %}"
+               style="padding:6px 10px; background:#6c757d; color:#fff; border-radius:8px; text-decoration:none;">
+               Voir tableau
+            </a>
+        </div>
+
+
+        <form method="post" style="margin-top:10px;">
+          {% csrf_token %}
+          <label for="{{ f.titre.id_for_label }}">Titre</label>
+          {{ f.titre }}
+
+          <label for="{{ f.description.id_for_label }}">Description</label>
+          {{ f.description }}
+
+          {{ f.user_id }}
+          <button type="submit">Assigner la tâche</button>
+        </form>
+      </div>
+    {% endfor %}
+  {% else %}
+    <p>Aucun membre dans ce projet.</p>
+  {% endif %}
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Nouveau projet</title>
+  <style>
+    body { font-family: system-ui, Arial; margin: 24px; }
+    .card { border: 1px solid #ddd; border-radius: 10px; padding: 16px; max-width: 640px; }
+    label { display:block; margin-top:10px; }
+    input, select { width: 100%; padding: 8px; margin-top: 4px; }
+    button { margin-top: 16px; padding: 10px 16px; border: 0; border-radius: 8px; background:#0d6efd; color:white; cursor:pointer; }
+    a { text-decoration: none; color: #0a58ca; }
+    .messages { margin-bottom: 12px; }
+    .msg { padding: 10px; border-radius: 8px; }
+    .success { background:#e7f7ee; color:#0a7f45; border:1px solid #a9e3c6; }
+    .error { background:#fde7e7; color:#a40000; border:1px solid #f2bcbc; }
+  </style>
+</head>
+<body>
+  <p><a href="{% url 'manager_dashboard' %}">← Retour au dashboard</a></p>
+
+  <div class="messages">
+    {% if messages %}
+      {% for m in messages %}
+        <div class="msg {% if m.tags %}{{ m.tags }}{% endif %}">{{ m }}</div>
+      {% endfor %}
+    {% endif %}
+  </div>
+
+  <div class="card">
+    <h1>Nouveau projet</h1>
+    <form method="post">
+      {% csrf_token %}
+      <label for="id_nom">Nom du projet</label>
+      {{ form.nom }}
+
+      <label for="id_membres">Membres (Ctrl/Cmd+Clique pour multi-sélection)</label>
+      {{ form.membres }}
+
+      <button type="submit">Créer</button>
+    </form>
+  </div>
+</body>
+</html>

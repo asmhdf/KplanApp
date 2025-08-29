@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Mes projets</title>
+  <style>
+    body { font-family: system-ui, Arial; margin: 24px; }
+    .card { border: 1px solid #ddd; border-radius: 10px; padding: 16px; margin-bottom: 12px; }
+    a { text-decoration: none; color: #0a58ca; }
+    .header { display:flex; justify-content: space-between; align-items:center; margin-bottom: 16px; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>Mes projets</h1>
+    <div>
+      <a href="{% url 'manager_dashboard' %}">← Dashboard</a>
+    </div>
+  </div>
+
+  {% if projets %}
+    {% for p in projets %}
+      <div class="card">
+        <strong><a href="{% url 'projet_detail' p.id %}">{{ p.nom }}</a></strong>
+      </div>
+    {% endfor %}
+  {% else %}
+    <p>Aucun projet.</p>
+  {% endif %}
+</body>
+</html>

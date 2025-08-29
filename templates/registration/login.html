@@ -1,0 +1,12 @@
+<!doctype html>
+<html><body>
+  <h1>Connexion</h1>
+  <form method="post">{% csrf_token %}
+    <label>Email</label>
+    <input type="email" name="username" required>
+    <label>Mot de passe</label>
+    <input type="password" name="password" required>
+    <button type="submit">Se connecter</button>
+  </form>
+  <p>Pas de compte ? <a href="{% url 'signup' %}">Créer un compte</a></p>
+</body></html>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Dashboard Manager</title>
+  <style>
+    body { font-family: system-ui, Arial; margin: 24px; }
+    .card { border: 1px solid #ddd; border-radius: 10px; padding: 16px; margin-bottom: 12px; }
+    a { text-decoration: none; color: #0a58ca; }
+    .header { display:flex; justify-content: space-between; align-items:center; margin-bottom: 16px; }
+  </style>
+</head>
+<body>
+    <div class="header">
+  <h1>Employés</h1>
+  <div>
+<a href="{% url 'projet_create' %}" style="margin-right:12px; padding:8px 12px; background:#0d6efd; color:#fff; border-radius:8px;">+ Créer un projet</a>
+<a href="{% url 'projets_list' %}" style="margin-right:12px; padding:8px 12px; background:#198754; color:#fff; border-radius:8px;">Voir les projets</a>
+    Connecté: {{ request.user.email }} |
+    <a href="{% url 'logout' %}">Se déconnecter</a>
+  </div>
+</div>
+
+  <div class="header">
+    <h1>Employés</h1>
+    <div>
+      Connecté: {{ request.user.email }} |
+      <a href="{% url 'logout' %}">Se déconnecter</a>
+    </div>
+  </div>
+
+  {% if employes %}
+    {% for e in employes %}
+      <div class="card">
+        <strong><a href="{% url 'manager_employe_detail' e.id %}">{{ e.nom }}</a></strong>
+        <div>{{ e.profession|default:"(profession non renseignée)" }}</div>
+      </div>
+    {% endfor %}
+  {% else %}
+    <p>Aucun employé.</p>
+  {% endif %}
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Mes projets</title>
+  <style>
+    body { font-family: system-ui, Arial; margin: 24px; }
+    .card { border: 1px solid #ddd; border-radius: 10px; padding: 16px; margin-bottom: 12px; }
+    a { text-decoration: none; color: #0a58ca; }
+  </style>
+</head>
+<body>
+  <h1>Mes projets</h1>
+  {% if projets %}
+    {% for p in projets %}
+      <div class="card">
+        <strong><a href="{% url 'employee_project_board' p.id %}">{{ p.nom }}</a></strong>
+      </div>
+    {% endfor %}
+  {% else %}
+    <p>Vous n'êtes membre d'aucun projet.</p>
+  {% endif %}
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Kanban — {{ projet.nom }}</title>
+  <style>
+    body { font-family: system-ui, Arial; margin: 24px; }
+    .header { display:flex; justify-content: space-between; align-items:center; margin-bottom: 16px; }
+    .board { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+    .col { background:#f8f9fa; border:1px solid #e5e7eb; border-radius: 10px; min-height: 280px; padding: 10px; }
+    .col h3 { margin-top:0; font-size: 16px; }
+    .card { background:#fff; border:1px solid #e5e7eb; border-radius: 8px; padding: 10px; margin-bottom: 8px; cursor: grab; }
+    .col.drag-over { outline: 2px dashed #0d6efd; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>Mon Kanban — {{ projet.nom }}</h1>
+    <a href="{% url 'employee_home' %}">← Mes projets</a>
+  </div>
+
+  <div class="board">
+    <div class="col" data-status="a_faire">
+      <h3>À faire</h3>
+      {% for t in par_statut.a_faire %}
+        <div class="card" draggable="true" data-task="{{ t.id }}">{{ t.titre }}</div>
+      {% empty %}<p>Aucune tâche.</p>{% endfor %}
+    </div>
+
+    <div class="col" data-status="en_cours">
+      <h3>En cours</h3>
+      {% for t in par_statut.en_cours %}
+        <div class="card" draggable="true" data-task="{{ t.id }}">{{ t.titre }}</div>
+      {% empty %}<p>Aucune tâche.</p>{% endfor %}
+    </div>
+
+    <div class="col" data-status="en_pause">
+      <h3>En pause</h3>
+      {% for t in par_statut.en_pause %}
+        <div class="card" draggable="true" data-task="{{ t.id }}">{{ t.titre }}</div>
+      {% empty %}<p>Aucune tâche.</p>{% endfor %}
+    </div>
+
+    <div class="col" data-status="bloque">
+      <h3>Blocage</h3>
+      {% for t in par_statut.bloque %}
+        <div class="card" draggable="true" data-task="{{ t.id }}">{{ t.titre }}</div>
+      {% empty %}<p>Aucune tâche.</p>{% endfor %}
+    </div>
+
+    <div class="col" data-status="termine">
+      <h3>Terminé</h3>
+      {% for t in par_statut.termine %}
+        <div class="card" draggable="true" data-task="{{ t.id }}">{{ t.titre }}</div>
+      {% empty %}<p>Aucune tâche.</p>{% endfor %}
+    </div>
+  </div>
+
+  <script>
+    const cols = document.querySelectorAll('.col');
+    let dragged = null;
+
+    document.addEventListener('dragstart', e => {
+      if (e.target.classList.contains('card')) {
+        dragged = e.target;
+        e.dataTransfer.effectAllowed = 'move';
+      }
+    });
+    cols.forEach(col => {
+      col.addEventListener('dragover', e => { e.preventDefault(); col.classList.add('drag-over'); });
+      col.addEventListener('dragleave', () => col.classList.remove('drag-over'));
+      col.addEventListener('drop', async e => {
+        e.preventDefault();
+        col.classList.remove('drag-over');
+        if (!dragged) return;
+        col.appendChild(dragged);
+
+        const taskId = dragged.dataset.task;
+        const newStatus = col.dataset.status;
+
+        const form = new FormData();
+        form.append('task_id', taskId);
+        form.append('new_status', newStatus);
+
+        const res = await fetch("{% url 'employee_update_task_status' projet.id %}", {
+          method: 'POST',
+          headers: {'X-CSRFToken': '{{ csrf_token }}'},
+          body: form
+        });
+        if (!res.ok) {
+          alert("Mise à jour échouée");
+        }
+      });
+    });
+  </script>
+</body>
+</html>

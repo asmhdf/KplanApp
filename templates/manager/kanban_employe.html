@@ -1,0 +1,58 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Kanban — {{ employe.nom }} — {{ projet.nom }}</title>
+  <style>
+    body { font-family: system-ui, Arial; margin: 24px; }
+    .header { display:flex; justify-content: space-between; align-items:center; margin-bottom: 16px; }
+    .board { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+    .col { background:#f8f9fa; border:1px solid #e5e7eb; border-radius: 10px; min-height: 280px; padding: 10px; }
+    .col h3 { margin-top:0; font-size: 16px; }
+    .card { background:#fff; border:1px solid #e5e7eb; border-radius: 8px; padding: 10px; margin-bottom: 8px; }
+    a { text-decoration: none; color: #0a58ca; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>Kanban — {{ employe.nom }} — {{ projet.nom }}</h1>
+    <div>
+      <a href="{% url 'projet_detail' projet.id %}">← Retour au projet</a> |
+      <a href="{% url 'projets_list' %}">Mes projets</a>
+    </div>
+  </div>
+
+  <div class="board">
+    <div class="col">
+      <h3>À faire</h3>
+      {% for t in par_statut.a_faire %}
+        <div class="card">{{ t.titre }}</div>
+      {% empty %}<p>Aucune tâche.</p>{% endfor %}
+    </div>
+    <div class="col">
+      <h3>En cours</h3>
+      {% for t in par_statut.en_cours %}
+        <div class="card">{{ t.titre }}</div>
+      {% empty %}<p>Aucune tâche.</p>{% endfor %}
+    </div>
+    <div class="col">
+      <h3>En pause</h3>
+      {% for t in par_statut.en_pause %}
+        <div class="card">{{ t.titre }}</div>
+      {% empty %}<p>Aucune tâche.</p>{% endfor %}
+    </div>
+    <div class="col">
+      <h3>Blocage</h3>
+      {% for t in par_statut.bloque %}
+        <div class="card">{{ t.titre }}</div>
+      {% empty %}<p>Aucune tâche.</p>{% endfor %}
+    </div>
+    <div class="col">
+      <h3>Terminé</h3>
+      {% for t in par_statut.termine %}
+        <div class="card">{{ t.titre }}</div>
+      {% empty %}<p>Aucune tâche.</p>{% endfor %}
+    </div>
+  </div>
+</body>
+</html>
